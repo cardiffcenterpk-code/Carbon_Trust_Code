@@ -1,0 +1,25 @@
+{
+  "name": "carbon-trust",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "dev:api": "dotenv -e .env -- pnpm --filter @carbon-trust/api dev",
+    "dev:web": "dotenv -e .env -- pnpm --filter @carbon-trust/web dev",
+    "ingest:once": "dotenv -e .env -- pnpm --filter @carbon-trust/ingestion run-once",
+    "db:generate": "pnpm --filter @carbon-trust/db generate",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @carbon-trust/db migrate:dev",
+    "db:studio": "dotenv -e .env -- pnpm --filter @carbon-trust/db studio"
+  },
+  "devDependencies": {
+    "dotenv-cli": "7.4.4",
+    "turbo": "2.2.3",
+    "typescript": "5.6.3"
+  }
+}
